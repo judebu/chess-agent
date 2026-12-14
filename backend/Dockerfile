@@ -2,7 +2,6 @@ FROM maven:3.9.11-eclipse-temurin-21 AS build
 WORKDIR /build
 COPY backend/pom.xml backend/pom.xml
 COPY lib/chesslib-1.3.7.jar lib/chesslib-1.3.7.jar
-RUN mvn -B -ntp -f backend/pom.xml dependency:go-offline
 COPY src/pas/chess/core/ src/pas/chess/core/
 COPY backend/src/ backend/src/
 COPY backend/licenses/ backend/licenses/
