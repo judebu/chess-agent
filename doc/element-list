@@ -1,0 +1,16 @@
+edu.bu.pas.chess
+edu.bu.pas.chess.agents
+edu.bu.pas.chess.enums
+edu.bu.pas.chess.exceptions
+edu.bu.pas.chess.training
+edu.bu.pas.chess.training.data
+edu.bu.pas.chess.training.execution
+edu.bu.pas.chess.training.trainers
+edu.bu.pas.chess.trees.evaluators
+edu.bu.pas.chess.trees.evaluators.rewards
+edu.bu.pas.chess.trees.evaluators.senses
+edu.bu.pas.chess.trees.nodes
+edu.bu.pas.chess.trees.searchers
+edu.bu.pas.chess.trees.utils
+edu.bu.pas.chess.ui
+edu.bu.pas.chess.utils

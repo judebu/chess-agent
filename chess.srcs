@@ -1,0 +1,5 @@
+src/pas/chess/rewards/MyRewardFunction.java
+src/pas/chess/senses/MySensorArray.java
+src/pas/chess/agents/ChessAgent.java
+src/pas/chess/CurriculumTrainer.java
+src/pas/chess/ParallelTrain.java
