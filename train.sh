@@ -18,10 +18,10 @@ java -XX:ActiveProcessorCount=4 \
   -Xmx3g \
   -cp './lib/*:.' \
   src.pas.chess.ParallelTrain \
-  -i params/r1_initial.model \
+  -i "${CHESS_TRAINING_INPUT:-params.model}" \
   -x 6 -t 8 -v 10 \
   -mT 2000 -j 2 -p 0.5 \
   -mX 16000 -b 1 -bs 128 \
-  -d adam -n 0.000001 \
+  -d sgd -n 0.000001 \
   -o "params/r1_${JOB_ID}/qFunction" \
   2>&1 | tee "logs/r1_${JOB_ID}.log"

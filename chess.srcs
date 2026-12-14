@@ -3,3 +3,6 @@ src/pas/chess/senses/MySensorArray.java
 src/pas/chess/agents/ChessAgent.java
 src/pas/chess/CurriculumTrainer.java
 src/pas/chess/ParallelTrain.java
+src/pas/chess/core/BoardFeatures.java
+src/pas/chess/core/ChessSearch.java
+src/pas/chess/core/LogisticModel.java

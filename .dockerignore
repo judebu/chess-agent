@@ -1,0 +1,16 @@
+**
+!backend/
+!backend/Dockerfile
+!backend/pom.xml
+!backend/src/
+!backend/src/**
+!backend/licenses/
+!backend/licenses/**
+!src/
+!src/pas/
+!src/pas/chess/
+!src/pas/chess/core/
+!src/pas/chess/core/**
+!lib/
+!lib/chesslib-1.3.7.jar
+!params.model
