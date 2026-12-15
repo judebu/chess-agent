@@ -1,23 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, Blocks, Cpu, Database, GitBranch, Layers3, Workflow } from "lucide-react";
+import { ModelFeatures } from "@/components/model-features";
 import { PruningDemo } from "@/components/pruning-demo";
 
 export const metadata: Metadata = { title: "How it works" };
-
-const features = [
-  ["Pawn material", "Pawn count difference × 100"],
-  ["Knight material", "Knight count difference × 310"],
-  ["Bishop material", "Bishop count difference × 335"],
-  ["Rook material", "Rook count difference × 510"],
-  ["Queen material", "Queen count difference × 950"],
-  ["Piece placement", "Centralization, pawn advancement, development and early queen activity"],
-  ["Pawn structure", "Passed pawn bonus with doubled and isolated pawn penalties"],
-  ["Rook activity", "Open and semi-open files and rooks on the seventh rank"],
-  ["King activity & safety", "Pawn shelter early, centralization and mating pressure late"],
-  ["Bishop pair", "Bonus for a side with two or more bishops"],
-  ["Tempo", "Small advantage for the side to move"],
-];
 
 const searchMethods = [
   ["Minimax", "White maximizes the score and Black minimizes it. The engine assigns special values to wins, losses and draws when a branch ends."],
@@ -42,13 +29,13 @@ export default function HowItWorks() {
         <a href="#training"><Workflow size={15} /> Training</a>
         <a href="#architecture"><Blocks size={15} /> System architecture</a>
       </nav>
-      <div className="docs-content">
+      <div className="docs-content" role="region" aria-label="How Botfish works article" tabIndex={0}>
         <section id="board-representation">
           <h2>Board representation</h2>
-          <p>The Java engine reads chesslib’s bitboards and extracts 11 features. Most measure the difference between
-            White and Black. The sensor scales each value by dividing it by 400 before passing it to the model.</p>
-          <dl className="docs-features">{features.map(([name, description]) =>
-            <div key={name}><dt>{name}</dt><dd>{description}</dd></div>)}</dl>
+          <p>Botfish uses chesslib’s bitboards to turn a position into 11 numbers, covering things like material
+            and king safety. Most compare White with Black. Botfish divides normalizes each value before sending
+            it to the model.</p>
+          <ModelFeatures />
         </section>
         <section id="model">
           <h2>Machine learning model</h2>
@@ -67,13 +54,13 @@ export default function HowItWorks() {
         </section>
         <section id="training">
           <h2>Training</h2>
-          <p>The reinforcement-learning loop gets feedback from completed games. Parallel workers play self-play and
-            opponent games. During training, epsilon-greedy exploration sometimes selects a random legal move, starting
+          <p>The reinforcement learning loop gets feedback from completed games. Parallel workers play self play and
+            opponent games. During training, epsilon greedy exploration sometimes selects a random legal move, starting
             at 10% and decreasing toward a 2% floor over successive cycles.</p>
           <Pipeline labels={["Parallel games", "Replay buffer", "Outcome targets", "Gradient update", "Checkpoint"]} />
-          <p>Self-play pairs the current model with the previous snapshot. In opponent games, the first three cycles use a
-            random agent. Later cycles sample from the random agent and an untrained search baseline. The replay buffer supplies examples for mini-batch gradient descent on
-            cross-entropy. Each training cycle saves the fitted weights and can evaluate the snapshot against fixed opponents.</p>
+          <p>Self play pairs the current model with the previous snapshot. In opponent games, the first three cycles use a
+            random agent. Later cycles sample from the random agent and an untrained search baseline. The replay buffer supplies examples for mini batch gradient descent on
+            cross entropy. Each training cycle saves the fitted weights and can evaluate the snapshot against fixed opponents.</p>
         </section>
         <section id="architecture">
           <h2>System architecture</h2>
