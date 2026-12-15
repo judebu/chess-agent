@@ -16,8 +16,9 @@ export function MoveHistory({ moves, ply, view }: { moves: Move[]; ply: number; 
     const selected = scroll.querySelector<HTMLElement>("[aria-current='step']");
     if (!selected) { scroll.scrollTop = 0; return; }
     const offset = selected.getBoundingClientRect().top - scroll.getBoundingClientRect().top;
-    if (offset < 34 || offset + selected.offsetHeight > scroll.clientHeight) {
-      scroll.scrollTop += offset - 34;
+    const headingHeight = scroll.querySelector("thead")?.offsetHeight ?? 0;
+    if (offset < headingHeight || offset + selected.offsetHeight > scroll.clientHeight) {
+      scroll.scrollTop += offset - headingHeight;
     }
   }, [moves.length, ply]);
 
