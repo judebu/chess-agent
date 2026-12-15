@@ -50,7 +50,7 @@ export function Play() {
     const file = URL.createObjectURL(new Blob([board.pgn()], { type: "application/x-chess-pgn" }));
     const anchor = document.createElement("a");
     anchor.href = file;
-    anchor.download = "chess-ai.pgn";
+    anchor.download = "botfish.pgn";
     anchor.click();
     window.setTimeout(() => URL.revokeObjectURL(file), 1000);
   }
