@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "web-design-engineer": {
+      "source": "ConardLi/garden-skills",
+      "sourceType": "github",
+      "skillPath": "skills/web-design-engineer/SKILL.md",
+      "computedHash": "87dd3bc713166248b302367d95d43b49d18e4431b42630ff14d8eef0c3a43cd4"
+    }
+  }
+}
