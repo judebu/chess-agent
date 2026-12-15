@@ -10,7 +10,6 @@ frontend/playwright-report/
 frontend/test-results/
 .env
 .env.*
-!.env.example
 logs/
 params/
 .vscode/
