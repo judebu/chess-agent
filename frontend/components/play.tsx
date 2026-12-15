@@ -26,7 +26,7 @@ export function Play() {
   function player(color: Color) {
     const isEngine = color !== game.game.human;
     const otherColor = color === "w" ? "b" : "w";
-    return <PlayerRow name={isEngine ? "Chess AI" : "You"} color={colorName(color)} isEngine={isEngine}
+    return <PlayerRow name={isEngine ? "Chess AI" : "You"} color={colorName(color)}
       active={!result && game.board.turn() === color} thinking={isEngine && game.thinking && game.viewPly === null}
       difficulty={isEngine ? game.game.difficulty : undefined}
       captured={displayed.filter((move) => move.color === color && move.captured)
@@ -61,56 +61,54 @@ export function Play() {
     return () => window.clearTimeout(timer);
   }, [feedback]);
 
-  return <main className="page-shell play-page" id="main">
-    <header className="page-heading">
-      <div><h1>Play chess</h1><p>Play against a Java chess engine trained through self-play.</p></div>
-      <button type="button" className="primary-button" onClick={() => setDialog("new")}><Plus size={17} /> New game</button>
-    </header>
-    <div className="game-layout">
-      <section className="board-column" aria-label="Game board and controls">
-        <div className="player-line">{player(bottomColor === "w" ? "b" : "w")}</div>
-        <GameBoard key={boardKey} board={game.board} orientation={game.orientation} canPlay={game.canPlay}
-          onMove={game.makeMove} evaluation={game.evaluation?.evaluation} />
-        <div className="player-line lower-player">{player(bottomColor)}</div>
-        <div className="board-toolbar" role="group" aria-label="Board controls">
-          <button type="button" className="tool-button" title="Undo last turn" aria-label="Undo last turn" disabled={!game.undoMoves} onClick={() => {
-            game.undo();
-            setBoardKey((key) => key + 1);
-          }}><RotateCcw size={15} /> <span>Undo</span></button>
-          <button type="button" className="tool-button" onClick={game.flip} title="Flip board" aria-label="Flip board"><Repeat2 size={16} /> <span>Flip</span></button>
-          <button type="button" className="tool-button" title={game.preferences.sound ? "Mute sound" : "Enable sound"}
-            aria-label="Sound" aria-pressed={game.preferences.sound} onClick={game.toggleSound}>
-            {game.preferences.sound ? <Volume2 size={16} /> : <VolumeX size={16} />} <span>Sound</span></button>
-          <span className="toolbar-spacer" />
-          <button type="button" className="tool-button" aria-label="Copy FEN" title="Copy displayed position as FEN"
-            onClick={copyFen}><Clipboard size={15} /> <span>FEN</span></button>
-          <button type="button" className="tool-button" aria-label="Download PGN" title="Download live game as PGN"
-            onClick={downloadPgn}><Download size={15} /> <span>PGN</span></button>
-          <button type="button" className="tool-button resign-button" disabled={!!result} onClick={() => setDialog("resign")}
-            title="Resign" aria-label="Resign"><Flag size={15} /> <span>Resign</span></button>
-        </div>
-        {feedback && <p className="tool-feedback" role="status">{feedback}</p>}
-      </section>
-      <aside className="game-sidebar" aria-label="Game status and engine analysis">
-        <div className={`game-status ${result ? "finished" : ""}`}>
-          <span className={`status-dot ${game.thinking ? "is-thinking" : ""} ${game.error ? "has-error" : ""}`} />
-          <div className="status-label" role="status">{result ? result.label : game.error ? "Engine unavailable" :
-            game.thinking ? "Chess AI is thinking" : game.live.isCheck() ? "Your turn · Check" : "Your turn"}</div>
-          {result && <span className="meta">{result.reason}</span>}
-          {!result && game.thinking && <ThinkingTime />}
-          {!result && !game.thinking && !game.error && <span className="meta">{colorName(game.live.turn())} to move</span>}
-        </div>
-        {game.error && <div className="game-message" role="alert">
-          <p>{game.error}</p><button type="button" className="secondary-button" onClick={game.retry}>Retry move</button></div>}
-        {game.viewPly !== null && <div className="game-message history-message">
-          <p>{ply === 0 ? "Viewing the starting position" : `Viewing ply ${ply}`}</p>
-          <button type="button" className="text-button" onClick={() => game.view(history.length)}>Back to live</button></div>}
-        <MoveHistory moves={history} ply={ply} view={game.view} />
-        <EnginePanel moves={game.viewedMoves} evaluation={game.evaluation} evaluationError={game.evaluationError}
-          retryEvaluation={game.retryEvaluation} lastSearch={game.viewPly === null ? game.game.lastSearch : undefined}
-          difficulty={game.game.difficulty} thinking={game.thinking} />
-      </aside>
-    </div>
+  return <main className="play-page" id="main" aria-labelledby="play-title">
+    <h1 id="play-title" className="workspace-title">Play chess</h1>
+    <section className="board-stage" aria-label="Game board">
+      <div className={`game-status ${game.error ? "has-error" : ""}`}>
+        <span className={`status-dot ${game.thinking ? "is-thinking" : ""}`} aria-hidden="true" />
+        <div className="status-label" role="status">{result ? result.label : game.error ? "Engine unavailable" :
+          game.thinking ? "Chess AI is thinking" : game.live.isCheck() ? "Your turn · Check" : "Your turn"}</div>
+        {result && <span className="meta">{result.reason}</span>}
+        {!result && game.thinking && <ThinkingTime />}
+      </div>
+      {game.error && <div className="game-message" role="alert">
+        <p>{game.error}</p><button type="button" className="text-button" onClick={game.retry}>Retry move</button></div>}
+      {game.viewPly !== null && <div className="game-message">
+        <p>{ply === 0 ? "Viewing the starting position" : `Viewing ply ${ply}`}</p>
+        <button type="button" className="text-button" onClick={() => game.view(history.length)}>Back to live</button></div>}
+      <div className="player-line">{player(bottomColor === "w" ? "b" : "w")}</div>
+      <GameBoard key={boardKey} board={game.board} orientation={game.orientation} canPlay={game.canPlay}
+        onMove={game.makeMove} evaluation={game.evaluation?.evaluation} />
+      <div className="player-line">{player(bottomColor)}</div>
+    </section>
+    <section className="command-rail" aria-label="Game commands">
+      <button type="button" className="primary-button new-game" onClick={() => setDialog("new")}><Plus size={17} /> New game</button>
+      <div className="board-toolbar" role="group" aria-label="Board controls">
+        <button type="button" className="tool-button" title="Undo last turn" aria-label="Undo last turn" disabled={!game.undoMoves} onClick={() => {
+          game.undo();
+          setBoardKey((key) => key + 1);
+        }}><RotateCcw size={15} /> <span>Undo</span></button>
+        <button type="button" className="tool-button" onClick={game.flip} title="Flip board" aria-label="Flip board"><Repeat2 size={16} /> <span>Flip</span></button>
+        <button type="button" className="tool-button" title={game.preferences.sound ? "Mute sound" : "Enable sound"}
+          aria-label="Sound" aria-pressed={game.preferences.sound} onClick={game.toggleSound}>
+          {game.preferences.sound ? <Volume2 size={16} /> : <VolumeX size={16} />} <span>Sound</span></button>
+      </div>
+      <div className="board-toolbar file-toolbar" role="group" aria-label="Game files">
+        <button type="button" className="tool-button" aria-label="Copy FEN" title="Copy displayed position as FEN"
+          onClick={copyFen}><Clipboard size={15} /> <span>Copy FEN</span></button>
+        <button type="button" className="tool-button" aria-label="Download PGN" title="Download live game as PGN"
+          onClick={downloadPgn}><Download size={15} /> <span>Download PGN</span></button>
+      </div>
+      <button type="button" className="tool-button resign-button" disabled={!!result} onClick={() => setDialog("resign")}
+        title="Resign" aria-label="Resign"><Flag size={15} /> <span>Resign</span></button>
+      {feedback && <p className="tool-feedback" role="status">{feedback}</p>}
+    </section>
+    <aside className="scoresheet" aria-label="Move history and engine analysis">
+      <MoveHistory moves={history} ply={ply} view={game.view} />
+      <EnginePanel moves={game.viewedMoves} evaluation={game.evaluation} evaluationError={game.evaluationError}
+        retryEvaluation={game.retryEvaluation} lastSearch={game.viewPly === null ? game.game.lastSearch : undefined}
+        difficulty={game.game.difficulty} thinking={game.thinking} />
+    </aside>
     {dialog === "new" && <NewGame defaults={game.preferences} close={() => setDialog(null)} start={(preferences) => {
       game.start(preferences);
       setBoardKey((key) => key + 1);

@@ -2,13 +2,13 @@
 
 import { type Chess, type Square } from "chess.js";
 import { motion, useReducedMotion } from "framer-motion";
-import { Cpu, UserRound } from "lucide-react";
 import { useRef, useState } from "react";
 import { Chessboard, defaultPieces, type ChessboardOptions } from "react-chessboard";
 import { colorName, pieceNames, promotions, selectMove, type Promotion } from "@/lib/chess";
 import { Dialog } from "./dialog";
 
 const files = "abcdefgh";
+const ranks = "87654321";
 
 type BoardProps = {
   board: Chess;
@@ -29,6 +29,9 @@ export function GameBoard({ board, orientation, canPlay, onMove, evaluation }: B
   const last = board.history({ verbose: true }).at(-1);
   const legal = from ? new Set(board.moves({ square: from, verbose: true }).map((move) => move.to)) : new Set();
   const activePromotion = promotion?.fen === fen && canPlay ? promotion : undefined;
+  const whiteAtBottom = orientation === "white";
+  const rankLabels = whiteAtBottom ? [...ranks] : [...ranks].reverse();
+  const fileLabels = whiteAtBottom ? [...files] : [...files].reverse();
 
   function move(source: Square, target: Square) {
     if (!canPlay) return false;
@@ -66,10 +69,9 @@ export function GameBoard({ board, orientation, canPlay, onMove, evaluation }: B
     allowDrawingArrows: false,
     showAnimations: !reducedMotion,
     animationDurationInMs: 170,
-    darkSquareStyle: { backgroundColor: "#769680" },
-    lightSquareStyle: { backgroundColor: "#e4e2ca" },
-    darkSquareNotationStyle: { color: "#102117", fontWeight: 650, fontSize: "11px" },
-    lightSquareNotationStyle: { color: "#4c6856", fontWeight: 650, fontSize: "11px" },
+    darkSquareStyle: { backgroundColor: "var(--board-dark)" },
+    lightSquareStyle: { backgroundColor: "var(--board-light)" },
+    showNotation: false,
     onSquareClick: ({ square }) => choose(square as Square),
     onPieceDrag: ({ square }) => { if (square) setSelection({ square: square as Square, fen }); },
     onPieceDrop: ({ sourceSquare, targetSquare }) => !!targetSquare && move(sourceSquare as Square, targetSquare as Square),
@@ -106,10 +108,12 @@ export function GameBoard({ board, orientation, canPlay, onMove, evaluation }: B
   };
 
   return <div className="board-line">
-    <EvaluationBar value={evaluation} orientation={orientation} />
+    <div aria-hidden="true" className="board-ranks">{rankLabels.map((rank) => <span key={rank}>{rank}</span>)}</div>
     <div ref={root} className="board-frame" role="group" aria-label={`Chessboard, ${orientation} at the bottom`}>
       <Chessboard options={options} />
     </div>
+    <div aria-hidden="true" className="board-files">{fileLabels.map((file) => <span key={file}>{file}</span>)}</div>
+    <EvaluationBar value={evaluation} orientation={orientation} />
     {activePromotion && <Dialog title="Promote pawn" close={() => setPromotion(undefined)}>
       <div className="promotion-options">
         {promotions.map((piece) => <button key={piece} type="button" onClick={() => promote(piece)}
@@ -132,7 +136,7 @@ function EvaluationBar({ value, orientation }: { value?: number; orientation: Bo
     {percentage !== null && <>
       <motion.div className="eval-fill" initial={false} animate={{ height: `${(value ?? 0) * 100}%` }}
         transition={{ duration: reduceMotion ? 0 : 0.45, ease: "easeOut" }} />
-      <span className={`eval-percent ${percentage < 18 ? "eval-small-white" : ""}`}>{percentage}%</span>
+      <span className="eval-percent">{percentage}%</span>
     </>}
   </div>;
 }
@@ -142,21 +146,25 @@ export function ChessGlyph({ code }: { code: string }) {
   return Piece ? <span className="chess-glyph" aria-hidden="true"><Piece /></span> : null;
 }
 
-export function PlayerRow({ name, color, isEngine, difficulty, active, thinking, captured }: {
-  name: string; color: string; isEngine?: boolean; difficulty?: string; active: boolean;
+export function PlayerRow({ name, color, difficulty, active, thinking, captured }: {
+  name: string; color: string; difficulty?: string; active: boolean;
   thinking?: boolean; captured: string[];
 }) {
-  const Icon = isEngine ? Cpu : UserRound;
   return <div className={`player ${active ? "player-active" : ""}`}>
-    <div className="player-icon"><Icon size={17} strokeWidth={1.8} /></div>
+    <div className="player-icon"><ChessGlyph code={color === "White" ? "wK" : "bK"} /></div>
     <div className="player-details">
       <div className="player-name">{name}</div>
-      <div className="player-description">{color}{difficulty && <> <span>·</span> {difficulty}</>}</div>
+      <div className="player-description">
+        {color}{difficulty && <> <span aria-hidden="true">·</span> {difficulty}</>}
+      </div>
     </div>
-    {captured.length > 0 && <div className="captures" aria-label={`Captured pieces: ${captured.map((code) =>
+    {captured.length > 0 && <div className="captures" role="img" aria-label={`Captured pieces: ${captured.map((code) =>
       pieceNames[code[1].toLowerCase() as keyof typeof pieceNames]).join(", ")}`}>
       {captured.map((code, i) => <ChessGlyph key={`${code}-${i}`} code={code} />)}
     </div>}
-    {active && <span className={`player-turn ${thinking ? "is-thinking" : ""}`} title={thinking ? "Thinking" : "To move"} />}
+    {active && <span className="player-turn">
+      <span className={`status-dot ${thinking ? "is-thinking" : ""}`} aria-hidden="true" />
+      {thinking ? "Thinking" : "To move"}
+    </span>}
   </div>;
 }
