@@ -26,7 +26,7 @@ export function Play() {
   function player(color: Color) {
     const isEngine = color !== game.game.human;
     const otherColor = color === "w" ? "b" : "w";
-    return <PlayerRow name={isEngine ? "Chess AI" : "You"} color={colorName(color)}
+    return <PlayerRow name={isEngine ? "Botfish" : "You"} color={colorName(color)}
       active={!result && game.board.turn() === color} thinking={isEngine && game.thinking && game.viewPly === null}
       difficulty={isEngine ? game.game.difficulty : undefined}
       captured={displayed.filter((move) => move.color === color && move.captured)
@@ -44,8 +44,8 @@ export function Play() {
 
   function downloadPgn() {
     const board = replay(game.game.moves);
-    board.setHeader("White", game.game.human === "w" ? "You" : "Chess AI");
-    board.setHeader("Black", game.game.human === "b" ? "You" : "Chess AI");
+    board.setHeader("White", game.game.human === "w" ? "You" : "Botfish");
+    board.setHeader("Black", game.game.human === "b" ? "You" : "Botfish");
     board.setHeader("Result", result?.pgn ?? "*");
     const file = URL.createObjectURL(new Blob([board.pgn()], { type: "application/x-chess-pgn" }));
     const anchor = document.createElement("a");
@@ -67,7 +67,7 @@ export function Play() {
       <div className={`game-status ${game.error ? "has-error" : ""}`}>
         <span className={`status-dot ${game.thinking ? "is-thinking" : ""}`} aria-hidden="true" />
         <div className="status-label" role="status">{result ? result.label : game.error ? "Engine unavailable" :
-          game.thinking ? "Chess AI is thinking" : game.live.isCheck() ? "Your turn · Check" : "Your turn"}</div>
+          game.thinking ? "Botfish is thinking" : game.live.isCheck() ? "Your turn · Check" : "Your turn"}</div>
         {result && <span className="meta">{result.reason}</span>}
         {!result && game.thinking && <ThinkingTime />}
       </div>
@@ -115,7 +115,7 @@ export function Play() {
       setDialog(null);
     }} />}
     {dialog === "resign" && <Dialog title="Resign game?" close={() => setDialog(null)}>
-      <p>You’ll concede the game to Chess AI.</p>
+      <p>You’ll concede the game to Botfish.</p>
       <div className="dialog-actions">
         <button type="button" className="secondary-button" onClick={() => setDialog(null)}>Keep playing</button>
         <button type="button" className="danger-button" onClick={() => { game.resign(); setDialog(null); }}>Resign game</button>

@@ -1,9 +1,9 @@
-Chess AI — Third-party notices
+Botfish — Third-party notices
 
 Chess piece illustrations by Colin M. L. Burnett (Cburnett), distributed through react-chessboard.
 Source: https://commons.wikimedia.org/wiki/Category:SVG_chess_pieces/Standard_transparent
 License: https://creativecommons.org/licenses/by-sa/3.0/
-Chess AI uses the default artwork supplied by the package.
+Botfish uses the default artwork supplied by the package.
 
 next — license.md
 

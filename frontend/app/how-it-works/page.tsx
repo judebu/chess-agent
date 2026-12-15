@@ -30,7 +30,7 @@ const searchMethods = [
 export default function HowItWorks() {
   return <main className="page-shell docs-page" id="main">
     <header className="docs-hero">
-      <div><h1>How Chess AI works</h1>
+      <div><h1>How Botfish works</h1>
         <p>A trained position evaluator and a time-bounded search decide which move to play.</p></div>
       <Link className="secondary-button" href="/">Play chess <ArrowRight size={15} /></Link>
     </header>

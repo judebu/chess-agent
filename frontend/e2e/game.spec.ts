@@ -54,12 +54,12 @@ test("plays three turns against the real Java backend and inspects the game", as
   await expect(page.getByRole("group", { name: "Chessboard, black at the bottom" })).toBeVisible();
   await page.getByRole("button", { name: "Resign", exact: true }).click();
   await page.getByRole("button", { name: "Resign game", exact: true }).click();
-  await expect(page.getByText("Chess AI wins")).toBeVisible();
+  await expect(page.getByText("Botfish wins")).toBeVisible();
 });
 
 test("explains the engine with a working alpha-beta illustration", async ({ page }) => {
   await page.goto("/how-it-works");
-  await expect(page.getByRole("heading", { name: "How Chess AI works" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "How Botfish works" })).toBeVisible();
   if (process.env.CHESS_SCREENSHOTS_DIR) {
     await page.screenshot({ path: join(process.env.CHESS_SCREENSHOTS_DIR, "how-it-works.png") });
   }

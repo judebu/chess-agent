@@ -46,7 +46,7 @@ function hasThreefoldRepetition(board: Chess) {
 export function result(board: Chess, resigned: boolean, human: Color) {
   if (resigned || board.isCheckmate()) {
     const loser = resigned ? human : board.turn();
-    return { pgn: loser === "w" ? "0-1" : "1-0", label: loser === human ? "Chess AI wins" : "You win",
+    return { pgn: loser === "w" ? "0-1" : "1-0", label: loser === human ? "Botfish wins" : "You win",
       reason: resigned ? "You resigned" : "Checkmate" };
   }
   const reason = board.isStalemate() ? "Stalemate"

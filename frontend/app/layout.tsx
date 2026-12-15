@@ -5,7 +5,7 @@ import { Navigation } from "@/components/navigation";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "Chess AI — Play chess", template: "%s · Chess AI" },
+  title: { default: "Botfish — Play chess", template: "%s · Botfish" },
   description: "Play against a Java chess engine trained through self-play and explore how it evaluates each position.",
 };
 

@@ -1,4 +1,4 @@
-# Chess AI
+# Botfish
 
 Play chess against a Java engine that uses a model trained through self-play. The web app runs the repository’s original evaluator and minimax search with the checked-in [trained parameters](params.model). Play as White, Black, or a random side, choose a search budget, inspect previous positions, and export a game as PGN or a position as FEN.
 
