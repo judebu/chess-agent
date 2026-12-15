@@ -32,7 +32,7 @@ import org.springframework.mock.web.MockHttpServletResponse;
 import org.springframework.test.web.servlet.MockMvc;
 import src.pas.chess.core.LogisticModel;
 
-@SpringBootTest
+@SpringBootTest(properties = "chess.allowed-origins=http://localhost:3000")
 @AutoConfigureMockMvc
 class EngineApiTest {
     private static final Path MODEL = Path.of("../params.model");
@@ -160,6 +160,9 @@ class EngineApiTest {
         mvc.perform(options("/api/engine/move").header("Origin", "http://localhost:3000")
             .header("Access-Control-Request-Method", "POST"))
             .andExpect(status().isOk()).andExpect(header().string("Access-Control-Allow-Origin", "http://localhost:3000"));
+        mvc.perform(options("/api/engine/evaluate").header("Origin", "https://botfish.vercel.app")
+            .header("Access-Control-Request-Method", "POST").header("Access-Control-Request-Headers", "content-type"))
+            .andExpect(status().isOk()).andExpect(header().string("Access-Control-Allow-Origin", "https://botfish.vercel.app"));
         mvc.perform(options("/api/engine/move").header("Origin", "https://elsewhere.example")
             .header("Access-Control-Request-Method", "POST")).andExpect(status().isForbidden());
     }

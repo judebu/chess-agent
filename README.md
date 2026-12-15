@@ -133,7 +133,7 @@ Keep the source repository private until its redistribution permissions are reso
 
 1. **Railway** — Create a service from the GitHub repository and use the repository root as the service’s source directory. Set `RAILWAY_DOCKERFILE_PATH=/backend/Dockerfile` and the health check path to `/api/health`. Generate a public HTTPS domain under **Networking** and confirm that `/api/health` responds. Spring Boot listens on Railway’s assigned `PORT`. [Railway Dockerfile configuration](https://docs.railway.com/builds/dockerfiles) · [Railway health checks](https://docs.railway.com/deployments/healthchecks)
 2. **Vercel** — Import the same repository, select the Next.js preset, and set the root directory to `frontend`. Use Node.js 22 and set `NEXT_PUBLIC_API_URL` to the Railway HTTPS origin, without `/api`. Optionally set `NEXT_PUBLIC_GITHUB_URL` to the intended portfolio repository. Deploy and copy the Vercel production origin. [Vercel project root configuration](https://vercel.com/docs/builds/configure-a-build)
-3. **Railway CORS** — Set `CHESS_ALLOWED_ORIGINS` to the exact Vercel production origin, with scheme and without a trailing slash. Add a custom domain or a stable preview origin as a comma-separated entry if needed. Redeploy the API. Reload the frontend and play a move to verify connectivity.
+3. **Railway CORS** — The API allows `https://botfish.vercel.app` by default. Set `CHESS_SITE_ORIGIN` to the exact production origin if the site moves. Use `CHESS_ALLOWED_ORIGINS` for comma-separated additional origins, such as a stable preview domain. Include the scheme and omit trailing slashes. Redeploy the API, reload the frontend, and play a move to verify connectivity.
 
 ## Repository layout
 

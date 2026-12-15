@@ -17,8 +17,9 @@ public class ChessApplication {
     public static void main(String[] args) { SpringApplication.run(ChessApplication.class, args); }
 
     @Bean
-    FilterRegistrationBean<CorsFilter> apiCors(@Value("${chess.allowed-origins}") String allowedOrigins) {
-        List<String> origins = Arrays.stream(allowedOrigins.split(","))
+    FilterRegistrationBean<CorsFilter> apiCors(@Value("${chess.site-origin}") String siteOrigin,
+                                               @Value("${chess.allowed-origins}") String allowedOrigins) {
+        List<String> origins = Arrays.stream(String.join(",", siteOrigin, allowedOrigins).split(","))
             .map(String::trim).filter(origin -> !origin.isEmpty()).toList();
         if (origins.contains("*")) throw new IllegalArgumentException("Configure explicit CORS origins");
         CorsConfiguration cors = new CorsConfiguration();
