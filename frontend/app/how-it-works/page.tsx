@@ -94,7 +94,6 @@ export default function HowItWorks() {
           </div>
           <p>The API returns a legal UCI move from the deepest completed search, measured counters, and a model score
             for the requested position. Each request owns its board and caches. The trained weights load once at startup.</p>
-          <p><a className="text-button" href="/third-party-notices.txt">Third-party licenses and artwork credits</a></p>
         </section>
       </div>
     </div>

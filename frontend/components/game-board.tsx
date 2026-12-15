@@ -130,7 +130,7 @@ function EvaluationBar({ value, orientation }: { value?: number; orientation: Bo
   const reduceMotion = useReducedMotion();
   const percentage = value === undefined ? null : Math.round(value * 100);
   const reverse = orientation === "black";
-  const description = percentage === null ? "Waiting for engine evaluation" : `White expected score ${percentage}%`;
+  const description = percentage === null ? "Waiting for engine evaluation" : `White’s projected score ${percentage}%`;
   return <div className={`eval-bar ${reverse ? "eval-flipped" : ""}`} role="img" aria-label={description}
     title={`${description}. The model estimates White’s game score, with draws counted as half a point.`}>
     {percentage !== null && <>
@@ -146,11 +146,11 @@ export function ChessGlyph({ code }: { code: string }) {
   return Piece ? <span className="chess-glyph" aria-hidden="true"><Piece /></span> : null;
 }
 
-export function PlayerRow({ name, color, difficulty, active, thinking, captured }: {
-  name: string; color: string; difficulty?: string; active: boolean;
+export function PlayerRow({ name, color, isEngine, difficulty, active, thinking, captured }: {
+  name: string; color: string; isEngine: boolean; difficulty?: string; active: boolean;
   thinking?: boolean; captured: string[];
 }) {
-  return <div className={`player ${active ? "player-active" : ""}`}>
+  return <div className={`player ${active ? "player-active" : ""}`} data-turn={active ? (isEngine ? "engine" : "human") : undefined}>
     <div className="player-icon"><ChessGlyph code={color === "White" ? "wK" : "bK"} /></div>
     <div className="player-details">
       <div className="player-name">{name}</div>

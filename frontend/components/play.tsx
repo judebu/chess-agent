@@ -26,7 +26,7 @@ export function Play() {
   function player(color: Color) {
     const isEngine = color !== game.game.human;
     const otherColor = color === "w" ? "b" : "w";
-    return <PlayerRow name={isEngine ? "Botfish" : "You"} color={colorName(color)}
+    return <PlayerRow name={isEngine ? "Botfish" : "You"} color={colorName(color)} isEngine={isEngine}
       active={!result && game.board.turn() === color} thinking={isEngine && game.thinking && game.viewPly === null}
       difficulty={isEngine ? game.game.difficulty : undefined}
       captured={displayed.filter((move) => move.color === color && move.captured)
@@ -64,7 +64,8 @@ export function Play() {
   return <main className="play-page" id="main" aria-labelledby="play-title">
     <h1 id="play-title" className="workspace-title">Play chess</h1>
     <section className="board-stage" aria-label="Game board">
-      <div className={`game-status ${game.error ? "has-error" : ""}`}>
+      <div className={`game-status ${game.error ? "has-error" : ""}`}
+        data-turn={result || game.error ? undefined : game.live.turn() === game.game.human ? "human" : "engine"}>
         <span className={`status-dot ${game.thinking ? "is-thinking" : ""}`} aria-hidden="true" />
         <div className="status-label" role="status">{result ? result.label : game.error ? "Engine unavailable" :
           game.thinking ? "Botfish is thinking" : game.live.isCheck() ? "Your turn · Check" : "Your turn"}</div>

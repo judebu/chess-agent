@@ -62,10 +62,10 @@ export function EnginePanel({ evaluation, evaluationError, retryEvaluation, last
           setRequest(undefined);
         }
         setAnalysis(!analysis);
-      }}><ScanSearch size={14} /> Analysis</button>
+      }}><ScanSearch size={14} /> {analysis ? "Close Analysis" : "View Analysis"}</button>
     </div>
     <div className="score">
-      <div><div className="score-label">White expected score</div>
+      <div><div className="score-label">White’s projected score</div>
         <div className="score-value" data-testid="expected-score">{percent ?? "—"}</div></div>
       <div className="score-caption" title="For the training target, a white win is 1, a draw is 0.5, and a loss is 0.">
         {evaluation ? "Model estimate" : evaluationError ? "Score unavailable" : "Waiting for score"}
@@ -85,7 +85,7 @@ export function EnginePanel({ evaluation, evaluationError, retryEvaluation, last
         <dd>{stats ? key === "thinkingTimeMs" ? `${number.format(Math.round(stats[key]))} ms` : number.format(stats[key]) : "—"}</dd>
       </div>)}
     </dl>
-    {line && line.length > 0 && <div className="principal-line"><span>Principal variation</span><code>{line.join("  ")}</code></div>}
+    {line && line.length > 0 && <div className="principal-line"><span>Engine’s best line</span><code>{line.join("  ")}</code></div>}
     {analysis && evaluation && <div className="feature-panel">
       <h3>Feature contributions</h3>
       <p>Value × weight, measured before the sigmoid. Negative terms favor Black.</p>

@@ -44,7 +44,7 @@ button:disabled { opacity: 0.44; }
   gap: 40px;
 }
 .brand { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; font: 700 23px/1 var(--editorial); letter-spacing: -0.045em; white-space: nowrap; }
-.brand svg { width: 26px; height: 26px; }
+.brand img { width: 26px; height: 26px; }
 .nav-shell nav { display: flex; gap: 24px; }
 .nav-shell nav a, .github-link { display: flex; align-items: center; font-size: 13px; font-weight: 530; color: var(--muted); white-space: nowrap; }
 .nav-shell nav a { position: relative; }
@@ -112,9 +112,11 @@ button:disabled { opacity: 0.44; }
   text-wrap: pretty;
 }
 .game-status { min-height: 34px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
-.status-dot { display: inline-block; align-self: center; width: 6px; height: 6px; flex: 0 0 6px; background: var(--accent); border-radius: 50%; }
+[data-turn="human"] { --turn-color: #286040; }
+[data-turn="engine"] { --turn-color: #365684; }
+.status-dot { display: inline-block; align-self: center; width: 6px; height: 6px; flex: 0 0 6px; background: var(--turn-color, var(--accent)); border-radius: 50%; }
 .game-status .status-dot { align-self: baseline; }
-.status-label { font-size: 12px; font-weight: 680; }
+.status-label { color: var(--turn-color, var(--text)); font-size: 12px; font-weight: 680; }
 .game-status.has-error .status-label { color: var(--danger); }
 .meta { color: var(--muted); font: 500 11px/1.4 var(--mono); }
 .game-status .meta { margin-left: auto; text-align: right; }
@@ -127,12 +129,12 @@ button:disabled { opacity: 0.44; }
 .player-line { margin-left: var(--coordinate-width); margin-right: calc(var(--meter-width) + var(--ink-gap)); }
 .player { display: flex; align-items: center; gap: 8px; min-height: 53px; }
 .player-icon { display: grid; place-items: center; align-self: center; width: 36px; height: 36px; flex: 0 0 36px; border: 1px solid var(--line); }
-.player-active .player-icon { border-color: var(--olive); }
+.player-active .player-icon { border-color: var(--turn-color); }
 .player-icon .chess-glyph { width: 27px; height: 27px; }
 .player-details { flex-shrink: 0; }
 .player-name { font: 600 15px/1.1 var(--sans); }
 .player-description { margin-top: 3px; color: var(--muted); font-size: 11px; text-transform: capitalize; }
-.player-turn { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; color: var(--accent); font-size: 11px; font-weight: 580; white-space: nowrap; }
+.player-turn { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; color: var(--turn-color, var(--text)); font-size: 11px; font-weight: 580; white-space: nowrap; }
 .captures { display: flex; flex-wrap: wrap; align-content: center; min-width: 0; }
 .chess-glyph { display: inline-flex; width: 23px; height: 23px; flex-shrink: 0; align-items: center; justify-content: center; }
 .chess-glyph svg { width: 100%; height: 100%; }
@@ -356,7 +358,7 @@ button:disabled { opacity: 0.44; }
   .nav-shell nav { gap: 14px; }
   .nav-shell nav a { font-size: 12px; }
   .brand { font-size: 19px; gap: 4px; }
-  .brand svg { width: 22px; height: 22px; }
+  .brand img { width: 22px; height: 22px; }
   .github-link { min-width: 34px; justify-content: end; }
   .github-link span, .github-link .external-arrow { display: none; }
   .play-page { --coordinate-width: 16px; --meter-width: 17px; --ink-gap: 5px; }

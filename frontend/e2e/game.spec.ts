@@ -40,11 +40,11 @@ test("plays three turns against the real Java backend and inspects the game", as
   await expect(page.getByText("Viewing ply 1")).toBeVisible();
   await page.getByRole("button", { name: "Back to live" }).click();
   await expect(page.getByRole("button", { name: /^Move 3, Black:/ })).toHaveAttribute("aria-current", "step");
-  await page.getByRole("button", { name: "Analysis", exact: true }).click();
+  await page.getByRole("button", { name: "View Analysis", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Feature contributions" })).toBeVisible();
   await page.getByRole("button", { name: "Find best move" }).click();
   await expect(page.locator(".analysis-best")).toBeVisible();
-  await page.getByRole("button", { name: "Analysis", exact: true }).click();
+  await page.getByRole("button", { name: "Close Analysis", exact: true }).click();
   if (process.env.CHESS_SCREENSHOTS_DIR) {
     await page.screenshot({ path: join(process.env.CHESS_SCREENSHOTS_DIR, "play.png"), fullPage: true });
   }
