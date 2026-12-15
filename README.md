@@ -2,9 +2,7 @@
 
 Play chess against a Java engine that uses a model trained through self-play. The web app runs the repository’s original evaluator and minimax search with the checked-in [trained parameters](params.model). Play as White, Black, or a random side, choose a search budget, inspect previous positions, and export a game as PGN or a position as FEN.
 
-![Chess AI after three turns against the Java engine](docs/screenshots/play.png)
-
-[How It Works screenshot](docs/screenshots/how-it-works.png) · [Third-party notices](frontend/public/third-party-notices.txt)
+[Third-party notices](frontend/public/third-party-notices.txt)
 
 ## How it works
 
@@ -155,4 +153,4 @@ Keep the source repository private until its redistribution permissions are reso
 - Rate limits are in-memory and per connecting peer. A reverse proxy can make clients share that limit. A disconnected client’s Java search can continue within its original time budget.
 - The existing Boston University `pas-chess-jar-1.1.1`, `jmat-1.0.1`, and `jnn-1.0.0` artifacts have no redistribution terms in their bundled metadata or repository documentation. The original checkout retains them for local training and adapter checks. The production Java artifact and Docker context exclude them and the generated course docs. Obtain permission before making the full checkout or its Git history public. The project owner can select a source license for the code and weights they have rights to release.
 - The production Java service uses [chesslib 1.3.7 under Apache 2.0](https://github.com/bhlangonijr/chesslib/blob/1.3.7/LICENSE). Its full license ships in the boot JAR and image. Apache Commons Lang and Spring Boot retain their bundled Apache 2.0 notices.
-- Chess pieces are by Colin M. L. Burnett (Cburnett), as supplied by react-chessboard, under CC BY-SA 3.0. The same artwork appears in the screenshots. The frontend ships the license notices for its libraries and assets. [Original artwork](https://commons.wikimedia.org/wiki/Category:SVG_chess_pieces/Standard_transparent) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) · [Frontend notices](frontend/public/third-party-notices.txt)
+- Chess pieces are by Colin M. L. Burnett (Cburnett), as supplied by react-chessboard, under CC BY-SA 3.0. The frontend ships the license notices for its libraries and assets. [Original artwork](https://commons.wikimedia.org/wiki/Category:SVG_chess_pieces/Standard_transparent) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) · [Frontend notices](frontend/public/third-party-notices.txt)
