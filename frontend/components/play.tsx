@@ -27,7 +27,7 @@ export function Play() {
     const isEngine = color !== game.game.human;
     const otherColor = color === "w" ? "b" : "w";
     return <PlayerRow name={isEngine ? "Chess AI" : "You"} color={colorName(color)} isEngine={isEngine}
-      active={!result && game.board.turn() === color} thinking={isEngine && game.thinking}
+      active={!result && game.board.turn() === color} thinking={isEngine && game.thinking && game.viewPly === null}
       difficulty={isEngine ? game.game.difficulty : undefined}
       captured={displayed.filter((move) => move.color === color && move.captured)
         .map((move) => otherColor + move.captured?.toUpperCase())} />;
