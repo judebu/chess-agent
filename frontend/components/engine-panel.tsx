@@ -1,6 +1,6 @@
 "use client";
 
-import { Activity, ArrowUpRight, ScanSearch } from "lucide-react";
+import { ScanSearch } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { variationSan } from "@/lib/chess";
 import { search } from "@/lib/engine";
@@ -55,7 +55,7 @@ export function EnginePanel({ evaluation, evaluationError, retryEvaluation, last
 
   return <section className="panel engine-panel" aria-labelledby="engine-title">
     <div className="panel-heading">
-      <h2 id="engine-title"><Activity size={16} /> Engine</h2>
+      <h2 id="engine-title">Evaluation</h2>
       <button type="button" className="subtle-button" aria-pressed={analysis} onClick={() => {
         if (analysis) {
           job.current?.abort();
@@ -68,7 +68,7 @@ export function EnginePanel({ evaluation, evaluationError, retryEvaluation, last
       <div><div className="score-label">White expected score</div>
         <div className="score-value" data-testid="expected-score">{percent ?? "—"}</div></div>
       <div className="score-caption" title="For the training target, a white win is 1, a draw is 0.5, and a loss is 0.">
-        <ArrowUpRight size={13} /> {evaluation ? "Model estimate" : evaluationError ? "Score unavailable" : "Waiting for score"}
+        {evaluation ? "Model estimate" : evaluationError ? "Score unavailable" : "Waiting for score"}
       </div>
     </div>
     {evaluationError && <div className="inline-error"><span>{evaluationError}</span>
