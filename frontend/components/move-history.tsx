@@ -1,7 +1,7 @@
 "use client";
 
 import type { Move } from "chess.js";
-import { ChevronFirst, ChevronLast, ChevronLeft, ChevronRight, History } from "lucide-react";
+import { ChevronFirst, ChevronLast, ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect, useRef } from "react";
 
 export function MoveHistory({ moves, ply, view }: { moves: Move[]; ply: number; view: (ply: number) => void }) {
@@ -30,12 +30,16 @@ export function MoveHistory({ moves, ply, view }: { moves: Move[]; ply: number; 
   ];
 
   return <section className="panel history-panel" aria-labelledby="history-title">
-    <div className="panel-heading"><h2 id="history-title"><History size={16} /> Move history</h2>
+    <div className="panel-heading"><h2 id="history-title">Move history</h2>
       <span className="meta">{moves.length} {moves.length === 1 ? "ply" : "plies"}</span>
     </div>
     <div ref={list} className="move-list">
       <table>
-        <thead><tr><th scope="col"><span className="sr-only">Move number</span></th><th scope="col">White</th><th scope="col">Black</th></tr></thead>
+        <thead><tr>
+          <th scope="col"><span aria-hidden="true">#</span><span className="sr-only">Move number</span></th>
+          <th scope="col"><span className="move-side"><span className="side-marker" data-side="white" aria-hidden="true" />White</span></th>
+          <th scope="col"><span className="move-side"><span className="side-marker" data-side="black" aria-hidden="true" />Black</span></th>
+        </tr></thead>
         <tbody>
           {moves.length === 0 && <tr><td colSpan={3} className="empty-moves">Moves will appear here.</td></tr>}
           {Array.from({ length: Math.ceil(moves.length / 2) }, (_, i) => <tr key={i}>
