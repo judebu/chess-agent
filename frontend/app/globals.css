@@ -36,7 +36,7 @@ button:disabled { opacity: 0.44; }
 ::selection { background: var(--accent-tint); color: var(--text); }
 
 .site-header { border-bottom: 1px solid var(--line); }
-.nav-shell, .page-shell { width: min(1200px, calc(100% - 64px)); margin-inline: auto; }
+.nav-shell, .page-shell, .play-page { width: min(calc(var(--board-limit) + 524px), calc(100% - 64px)); margin-inline: auto; }
 .nav-shell {
   min-height: 59px;
   display: flex;
@@ -65,8 +65,6 @@ button:disabled { opacity: 0.44; }
   align-items: start;
   justify-content: center;
   gap: 20px 28px;
-  width: min(1264px, calc(100% - 64px));
-  margin-inline: auto;
   padding-block: 32px 40px;
 }
 .workspace-title { grid-area: title; margin: 4px 0 0; font: 500 29px/1.08 var(--editorial); letter-spacing: -0.045em; }
@@ -269,7 +267,7 @@ body:has(.docs-page) { display: flex; flex-direction: column; height: 100dvh; }
 .docs-nav a:hover { background: var(--surface); color: var(--olive); }
 .docs-nav svg { color: var(--olive); flex-shrink: 0; }
 .docs-content {
-  height: 100%; max-width: 824px; padding: 4px 12px 24px 2px;
+  height: 100%; padding: 4px 12px 24px 2px;
   overflow-y: auto; overscroll-behavior-y: contain; scrollbar-gutter: stable;
   scrollbar-color: var(--line-bright) transparent; scroll-behavior: smooth;
 }
@@ -314,18 +312,16 @@ body:has(.docs-page) { display: flex; flex-direction: column; height: 100dvh; }
 .architecture-step svg { color: var(--olive); flex-shrink: 0; }
 .architecture-arrow { margin: 5px 0 5px 13px; }
 
-@media (min-width: 1061px) {
-  body:has(.play-page) .nav-shell { width: min(calc(var(--board-limit) + 524px), calc(100% - 64px)); }
-}
 @media (min-width: 1061px) and (min-height: 850px) {
   .board-stage { position: sticky; top: 16px; }
 }
 @media (max-width: 1060px) {
+  .nav-shell { width: calc(100% - 64px); }
+  .page-shell, .play-page { width: min(calc(var(--board-limit) + 330px), calc(100% - 40px)); }
   .play-page {
     grid-template-columns: minmax(0, var(--board-limit)) minmax(272px, 310px);
     grid-template-areas: "title record" "board record" "commands record";
     grid-template-rows: auto auto 1fr;
-    width: calc(100% - 40px);
     gap: 12px 20px;
   }
   .workspace-title { margin-left: var(--coordinate-width); }
@@ -343,9 +339,9 @@ body:has(.docs-page) { display: flex; flex-direction: column; height: 100dvh; }
   .scoresheet { padding-left: 18px; }
 }
 @media (max-width: 840px) {
-  .nav-shell, .page-shell { width: calc(100% - 32px); }
+  .nav-shell { width: calc(100% - 32px); }
+  .page-shell, .play-page { width: min(608px, calc(100% - 24px)); }
   .play-page {
-    width: min(608px, calc(100% - 24px));
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "title" "board" "commands" "record";
     grid-template-rows: auto;
