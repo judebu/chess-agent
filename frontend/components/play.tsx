@@ -210,54 +210,56 @@ export function Play() {
 
           <div className="toolbar-divider" aria-hidden="true" />
 
-          <button
-            type="button"
-            className="tool-button"
-            title="Undo last turn"
-            aria-label="Undo last turn"
-            disabled={!game.undoMoves}
-            onClick={() => {
-              game.undo();
-              setBoardKey((key) => key + 1);
-            }}
-          >
-            <RotateCcw size={15} />
-            <span className="tool-label">Undo</span>
-          </button>
+          <div className="toolbar-controls" role="group" aria-label="Board controls">
+            <button
+              type="button"
+              className="tool-button"
+              title="Undo last turn"
+              aria-label="Undo last turn"
+              disabled={!game.undoMoves}
+              onClick={() => {
+                game.undo();
+                setBoardKey((key) => key + 1);
+              }}
+            >
+              <RotateCcw size={15} />
+              <span className="tool-label">Undo</span>
+            </button>
 
-          <button
-            type="button"
-            className="tool-button"
-            onClick={game.flip}
-            title="Flip board (F)"
-            aria-label="Flip board"
-          >
-            <Repeat2 size={15} />
-            <span className="tool-label">Flip</span>
-          </button>
+            <button
+              type="button"
+              className="tool-button"
+              onClick={game.flip}
+              title="Flip board (F)"
+              aria-label="Flip board"
+            >
+              <Repeat2 size={15} />
+              <span className="tool-label">Flip</span>
+            </button>
 
-          <button
-            type="button"
-            className="tool-button"
-            title={game.preferences.sound ? "Mute sound" : "Enable sound"}
-            aria-label="Sound"
-            aria-pressed={game.preferences.sound}
-            onClick={game.toggleSound}
-          >
-            {game.preferences.sound ? <Volume2 size={15} /> : <VolumeX size={15} />}
-            <span className="tool-label">Sound</span>
-          </button>
+            <button
+              type="button"
+              className="tool-button"
+              title={game.preferences.sound ? "Mute sound" : "Enable sound"}
+              aria-label="Sound"
+              aria-pressed={game.preferences.sound}
+              onClick={game.toggleSound}
+            >
+              {game.preferences.sound ? <Volume2 size={15} /> : <VolumeX size={15} />}
+              <span className="tool-label">Sound</span>
+            </button>
 
-          <button
-            type="button"
-            className="tool-button"
-            title="Board & display settings"
-            aria-label="Settings"
-            onClick={() => setDialog("settings")}
-          >
-            <Settings2 size={15} />
-            <span className="tool-label">Settings</span>
-          </button>
+            <button
+              type="button"
+              className="tool-button"
+              title="Board & display settings"
+              aria-label="Settings"
+              onClick={() => setDialog("settings")}
+            >
+              <Settings2 size={15} />
+              <span className="tool-label">Settings</span>
+            </button>
+          </div>
 
           <div className="toolbar-end">
             <button
