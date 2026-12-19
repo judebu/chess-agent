@@ -59,8 +59,7 @@ test("plays three turns against the real Java backend and inspects the game", as
   await page.getByRole("button", { name: "Flip board" }).click();
   await expect(page.getByRole("group", { name: "Chessboard, black at the bottom" })).toBeVisible();
 
-  await page.getByRole("button", { name: "More options" }).click();
-  await page.getByRole("menuitem", { name: "Resign" }).click();
+  await page.getByRole("button", { name: "Resign", exact: true }).click();
   await page.getByRole("button", { name: "Resign game", exact: true }).click();
   await expect(page.getByText("Botfish wins")).toBeVisible();
 });

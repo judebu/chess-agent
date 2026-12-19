@@ -259,51 +259,54 @@ export function Play() {
             <span className="tool-label">Settings</span>
           </button>
 
-          <div className="more-menu-wrap" ref={moreRef}>
+          <div className="toolbar-end">
             <button
               type="button"
-              className="tool-button"
-              aria-haspopup="menu"
-              aria-expanded={moreOpen}
-              aria-label="More options"
-              title="More options"
-              onClick={() => setMoreOpen((open) => !open)}
+              className="tool-button resign-tool-button"
+              disabled={!!result}
+              title="Resign game"
+              aria-label="Resign"
+              onClick={() => setDialog("resign")}
             >
-              <MoreHorizontal size={16} />
+              <Flag size={15} />
+              <span className="tool-label">Resign</span>
             </button>
 
-            <AnimatePresence>
-              {moreOpen && (
-                <motion.div
-                  className="more-popover"
-                  role="menu"
-                  initial={reduceMotion ? false : { opacity: 0, y: 6, scale: 0.98 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={reduceMotion ? undefined : { opacity: 0, y: 4, scale: 0.98 }}
-                  transition={{ duration: reduceMotion ? 0 : 0.13 }}
-                >
-                  <button type="button" role="menuitem" onClick={copyFen}>
-                    <Clipboard size={14} /> Copy FEN
-                  </button>
-                  <button type="button" role="menuitem" onClick={downloadPgn}>
-                    <Download size={14} /> Download PGN
-                  </button>
-                  <div className="menu-separator" role="separator" />
-                  <button
-                    type="button"
-                    role="menuitem"
-                    className="is-danger"
-                    disabled={!!result}
-                    onClick={() => {
-                      setMoreOpen(false);
-                      setDialog("resign");
-                    }}
+            <div className="toolbar-divider toolbar-end-divider" aria-hidden="true" />
+
+            <div className="more-menu-wrap" ref={moreRef}>
+              <button
+                type="button"
+                className="tool-button"
+                aria-haspopup="menu"
+                aria-expanded={moreOpen}
+                aria-label="More options"
+                title="More options"
+                onClick={() => setMoreOpen((open) => !open)}
+              >
+                <MoreHorizontal size={16} />
+              </button>
+
+              <AnimatePresence>
+                {moreOpen && (
+                  <motion.div
+                    className="more-popover"
+                    role="menu"
+                    initial={reduceMotion ? false : { opacity: 0, y: 6, scale: 0.98 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={reduceMotion ? undefined : { opacity: 0, y: 4, scale: 0.98 }}
+                    transition={{ duration: reduceMotion ? 0 : 0.13 }}
                   >
-                    <Flag size={14} /> Resign
-                  </button>
-                </motion.div>
-              )}
-            </AnimatePresence>
+                    <button type="button" role="menuitem" onClick={copyFen}>
+                      <Clipboard size={14} /> Copy FEN
+                    </button>
+                    <button type="button" role="menuitem" onClick={downloadPgn}>
+                      <Download size={14} /> Download PGN
+                    </button>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
           </div>
         </div>
 

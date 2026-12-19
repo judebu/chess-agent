@@ -398,6 +398,8 @@ code { font-family: var(--mono); font-size: 0.9em; }
   display: flex;
   flex-direction: column;
   gap: 6px;
+  container-type: inline-size;
+  container-name: board-stage;
 }
 
 .board-banner {
@@ -649,26 +651,52 @@ code { font-family: var(--mono); font-size: 0.9em; }
   border-top: 1px solid var(--border);
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
+  flex-wrap: nowrap;
+  gap: 4px;
 }
 .toolbar-new {
   min-height: 36px;
-  padding-inline: 13px;
+  padding-inline: 12px;
   font-size: 12.5px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .toolbar-divider {
   width: 1px;
   height: 22px;
   background: var(--border);
   margin-inline: 2px;
+  flex-shrink: 0;
 }
 .tool-button {
   min-height: 36px;
-  padding-inline: 9px;
+  padding-inline: 8px;
   font-size: 12.5px;
   font-weight: 500;
   color: var(--ink-secondary);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Collapse secondary icon labels before the toolbar ever wraps onto a second row */
+@container board-stage (max-width: 670px) {
+  .game-toolbar .tool-button:not(.resign-tool-button) .tool-label {
+    display: none;
+  }
+  .game-toolbar .tool-button:not(.resign-tool-button) {
+    min-width: 34px;
+    padding-inline: 6px;
+  }
+}
+@container board-stage (max-width: 440px) {
+  .game-toolbar .tool-label {
+    display: none;
+  }
+  .game-toolbar .tool-button,
+  .game-toolbar .tool-button:not(.resign-tool-button) {
+    min-width: 30px;
+    padding-inline: 4px;
+  }
 }
 .tool-button:hover:not(:disabled) {
   background: var(--surface-inset);
@@ -679,9 +707,21 @@ code { font-family: var(--mono); font-size: 0.9em; }
   background: var(--success-soft);
 }
 
+.toolbar-end {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.resign-tool-button {
+  color: var(--accent);
+}
+.resign-tool-button:hover:not(:disabled) {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
 .more-menu-wrap {
   position: relative;
-  margin-left: auto;
 }
 .more-popover {
   position: absolute;
@@ -1872,11 +1912,12 @@ code { font-family: var(--mono); font-size: 0.9em; }
   .player-line { min-height: 40px; }
   .player-swatch { width: 30px; height: 30px; flex-basis: 30px; }
   .player-swatch .chess-glyph { width: 22px; height: 22px; }
-  .game-toolbar { gap: 2px; padding-top: 8px; flex-wrap: nowrap; }
-  .toolbar-new { padding-inline: 10px; font-size: 12px; min-height: 36px; white-space: nowrap; }
+  .game-toolbar { margin-inline: 0; gap: 2px; padding-top: 8px; flex-wrap: nowrap; }
+  .toolbar-new { padding-inline: 8px; font-size: 11.5px; min-height: 36px; white-space: nowrap; gap: 4px; }
   .toolbar-divider { display: none; }
+  .toolbar-end { gap: 1px; }
   .tool-label { display: none; }
-  .tool-button { min-width: 34px; min-height: 36px; padding-inline: 5px; }
+  .tool-button { min-width: 30px; min-height: 36px; padding-inline: 4px; }
   .more-popover { right: 0; }
 
   .fd-metrics,
