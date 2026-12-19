@@ -6,7 +6,7 @@ test("plays three turns against the real Java backend and inspects the game", as
   await page.goto("/");
   await expect(page.getByTestId("expected-score")).toHaveText("50.6%");
   await page.getByRole("button", { name: "New game" }).click();
-  await page.getByRole("radio", { name: "Beginner" }).check();
+  await page.getByRole("radio", { name: /Beginner/ }).check();
   await page.getByRole("button", { name: "Start game" }).click();
   const chess = new Chess();
   for (let turn = 0; turn < 3; turn++) {
@@ -40,34 +40,44 @@ test("plays three turns against the real Java backend and inspects the game", as
   await expect(page.getByText("Viewing ply 1")).toBeVisible();
   await page.getByRole("button", { name: "Back to live" }).click();
   await expect(page.getByRole("button", { name: /^Move 3, Black:/ })).toHaveAttribute("aria-current", "step");
-  await page.getByRole("button", { name: "View Analysis", exact: true }).click();
+
+  await page.getByRole("tab", { name: "Analysis" }).click();
   await expect(page.getByRole("heading", { name: "Feature contributions" })).toBeVisible();
   await page.getByRole("button", { name: "Find best move" }).click();
   await expect(page.locator(".analysis-best")).toBeVisible();
-  await page.getByRole("button", { name: "Close Analysis", exact: true }).click();
   if (process.env.CHESS_SCREENSHOTS_DIR) {
     await page.screenshot({ path: join(process.env.CHESS_SCREENSHOTS_DIR, "play.png"), fullPage: true });
   }
+
+  await page.getByRole("tab", { name: "Engine" }).click();
+  await expect(page.getByText("Nodes searched")).toBeVisible();
+
+  await page.getByRole("tab", { name: "Moves" }).click();
   await page.getByRole("button", { name: "Undo last turn" }).click();
   await expect(page.getByText("4 plies")).toBeVisible();
+
   await page.getByRole("button", { name: "Flip board" }).click();
   await expect(page.getByRole("group", { name: "Chessboard, black at the bottom" })).toBeVisible();
-  await page.getByRole("button", { name: "Resign", exact: true }).click();
+
+  await page.getByRole("button", { name: "More options" }).click();
+  await page.getByRole("menuitem", { name: "Resign" }).click();
   await page.getByRole("button", { name: "Resign game", exact: true }).click();
   await expect(page.getByText("Botfish wins")).toBeVisible();
 });
 
-test("explains the engine with a working alpha-beta illustration", async ({ page }) => {
+test("explains the engine with interactive demos and alpha-beta pruning", async ({ page }) => {
   await page.goto("/how-it-works");
   await expect(page.getByRole("heading", { name: "How Botfish works" })).toBeVisible();
+  await expect(page.getByText("Figure 1.")).toBeVisible();
+  await expect(page.getByText("Figure 2.")).toBeVisible();
   if (process.env.CHESS_SCREENSHOTS_DIR) {
     await page.screenshot({ path: join(process.env.CHESS_SCREENSHOTS_DIR, "how-it-works.png") });
   }
   const next = page.getByRole("button", { name: "Next step" });
-  for (let i = 0; i < 3; i++) await next.click();
-  await expect(page.getByText("Step 4 / 4")).toBeVisible();
-  await expect(page.getByText(/remaining leaf cannot affect/)).toBeVisible();
-  await expect(next).toBeDisabled();
-  await page.getByRole("button", { name: "Reset" }).click();
-  await expect(page.getByText("Step 1 / 4")).toBeVisible();
+  while (!(await next.isDisabled())) {
+    await next.click();
+  }
+  await expect(page.getByText(/Optimal move selects branch A with minimax value 5/)).toBeVisible();
+  await page.getByRole("button", { name: "Reset", exact: true }).click();
+  await expect(page.getByText("Step 1 /")).toBeVisible();
 });

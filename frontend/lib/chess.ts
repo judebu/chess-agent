@@ -3,6 +3,31 @@ import { Chess, type Color, type Move, type PieceSymbol, type Square } from "che
 export const pieceNames: Record<PieceSymbol, string> = {
   p: "pawn", n: "knight", b: "bishop", r: "rook", q: "queen", k: "king",
 };
+export const materialValues: Record<PieceSymbol, number> = {
+  p: 1, n: 3, b: 3, r: 5, q: 9, k: 0,
+};
+const captureOrder: Record<PieceSymbol, number> = { p: 0, n: 1, b: 2, r: 3, q: 4, k: 5 };
+
+export function sortCaptured(codes: string[]): string[] {
+  return [...codes].sort((a, b) => {
+    const pa = a[1].toLowerCase() as PieceSymbol;
+    const pb = b[1].toLowerCase() as PieceSymbol;
+    return (captureOrder[pa] ?? 0) - (captureOrder[pb] ?? 0);
+  });
+}
+
+export function materialBalance(board: Chess): number {
+  let score = 0;
+  for (const row of board.board()) {
+    for (const piece of row) {
+      if (!piece) continue;
+      const val = materialValues[piece.type] ?? 0;
+      score += piece.color === "w" ? val : -val;
+    }
+  }
+  return score;
+}
+
 export const promotions = ["q", "r", "b", "n"] as const;
 export type Promotion = (typeof promotions)[number];
 export const colorName = (color: Color) => color === "w" ? "White" : "Black";

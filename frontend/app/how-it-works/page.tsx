@@ -1,93 +1,139 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, Blocks, Cpu, Database, GitBranch, Layers3, Workflow } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { ArchitectureDiagram } from "@/components/architecture-diagram";
+import { HowItWorksShell } from "@/components/how-it-works-shell";
 import { ModelFeatures } from "@/components/model-features";
 import { PruningDemo } from "@/components/pruning-demo";
+import { SigmoidLab } from "@/components/sigmoid-lab";
+import { TrainingDiagram } from "@/components/training-diagram";
 
 export const metadata: Metadata = { title: "How it works" };
 
 const searchMethods = [
-  ["Minimax", "White maximizes the score and Black minimizes it. The engine assigns special values to wins, losses and draws when a branch ends."],
-  ["Alpha-beta pruning", "The search tracks the best guarantees for both sides and skips branches that cannot change the decision."],
-  ["Iterative deepening", "The engine searches one ply at a time, increasing the depth while time remains. It keeps its choice from the last completed iteration."],
-  ["Move ordering", "Previously preferred moves come first, followed by captures and promotions. Quiet moves are ordered by how much they move toward the center."],
-  ["Transposition caches", "Position hashes index previously evaluated leaf scores and preferred moves. Both caches are bounded and live for one search."],
+  {
+    name: "Minimax",
+    summary:
+      "White maximizes the evaluation score and Black minimizes it. Checkmate receives a terminal utility of ±(100 − 0.01 · ply) so the engine prefers faster mates and slower losses; draws score 0.",
+  },
+  {
+    name: "Alpha-beta pruning",
+    summary:
+      "Maintains lower (α) and upper (β) bounds along the recursion. Once β ≤ α, the remaining sibling moves cannot affect the root choice and are pruned without changing the exact minimax value.",
+  },
+  {
+    name: "Iterative deepening",
+    summary:
+      "Searches depth 1, 2, 3, … sequentially until the cooperative time budget expires or the depth cap is reached. Only a fully completed iteration replaces the candidate move.",
+  },
+  {
+    name: "Move ordering",
+    summary:
+      "Orders the previously cached best move first (priority 1,000,000), followed by captures and promotions scored by MVV-LVA, then quiet moves ranked by how much closer they bring the piece to the center.",
+  },
+  {
+    name: "Transposition caches",
+    summary:
+      "Two request-local hash maps keyed by Zobrist position hash store evaluated leaf scores (utilities) and preferred ordering moves (bestMoves), each capped at 60,000 entries per search.",
+  },
 ];
 
 export default function HowItWorks() {
-  return <main className="page-shell docs-page" id="main">
-    <header className="docs-hero">
-      <div><h1>How Botfish works</h1>
-        <p>A trained position evaluator and a time-bounded search decide which move to play.</p></div>
-      <Link className="secondary-button" href="/">Play chess <ArrowRight size={15} /></Link>
-    </header>
-    <div className="docs-layout">
-      <nav className="docs-nav" aria-label="On this page">
-        <a href="#board-representation"><Layers3 size={15} /> Board representation</a>
-        <a href="#model"><Cpu size={15} /> Machine learning model</a>
-        <a href="#search"><GitBranch size={15} /> Adversarial search</a>
-        <a href="#training"><Workflow size={15} /> Training</a>
-        <a href="#architecture"><Blocks size={15} /> System architecture</a>
-      </nav>
-      <div className="docs-content" role="region" aria-label="How Botfish works article" tabIndex={0}>
-        <section id="board-representation">
-          <h2>Board representation</h2>
-          <p>Botfish uses chesslib’s bitboards to turn a position into 11 numbers, covering things like material
-            and king safety. Most compare White with Black. Botfish divides normalizes each value before sending
-            it to the model.</p>
+  return (
+    <main className="page-shell docs-page" id="main">
+      <header className="docs-hero">
+        <div className="docs-hero-copy">
+          <span className="docs-kicker">Technical Monograph</span>
+          <h1>How Botfish works</h1>
+          <p className="docs-lead">
+            An interactive walkthrough of how the Botfish algorithm works: the bitboard feature extractor, logistic regression position evaluator, and time bounded adversarial search.
+          </p>
+        </div>
+        <Link className="primary-button docs-cta" href="/">
+          Play a game <ArrowRight size={15} />
+        </Link>
+      </header>
+
+      <HowItWorksShell>
+        <section id="board-representation" className="docs-section">
+          <header className="section-head">
+            <span className="section-num">Section 01</span>
+            <h2>Board representation</h2>
+          </header>
+          <p className="prose">
+            Before searching, Botfish transforms a chesslib bitboard position into <strong>11 numerical features</strong>. Five measure net material by piece type in centipawns. Six encode positional heuristics centralization, pawn structure, rook files, phase tapered king safety, the bishop pair, and tempo. Each raw feature is normalized before entering the regression model.
+          </p>
           <ModelFeatures />
         </section>
-        <section id="model">
-          <h2>Machine learning model</h2>
-          <p>The model is logistic regression with 11 weights and one bias. It multiplies each feature by its learned
-            weight, adds the bias, then passes that sum through a sigmoid to produce a score between 0 and 1.</p>
-          <Pipeline labels={["Chessboard", "11 features", "Weighted sum", "Sigmoid", "Expected score"]} />
-          <p>Training targets are 1 for a White win, 0.5 for a draw and 0 for a Black win. A score of 65% is the model’s
-            estimate of White’s expected game score. Estimating win probability would require separate calibration.</p>
-        </section>
-        <section id="search">
-          <h2>Adversarial search</h2>
-          <p>The engine looks ahead from the current position, scores the leaves with the trained model and backs those scores up the tree.</p>
-          <PruningDemo />
-          <dl className="methods">{searchMethods.map(([name, description]) =>
-            <div key={name}><dt>{name}</dt><dd>{description}</dd></div>)}</dl>
-        </section>
-        <section id="training">
-          <h2>Training</h2>
-          <p>The reinforcement learning loop gets feedback from completed games. Parallel workers play self play and
-            opponent games. During training, epsilon greedy exploration sometimes selects a random legal move, starting
-            at 10% and decreasing toward a 2% floor over successive cycles.</p>
-          <Pipeline labels={["Parallel games", "Replay buffer", "Outcome targets", "Gradient update", "Checkpoint"]} />
-          <p>Self play pairs the current model with the previous snapshot. In opponent games, the first three cycles use a
-            random agent. Later cycles sample from the random agent and an untrained search baseline. The replay buffer supplies examples for mini batch gradient descent on
-            cross entropy. Each training cycle saves the fitted weights and can evaluate the snapshot against fixed opponents.</p>
-        </section>
-        <section id="architecture">
-          <h2>System architecture</h2>
-          <p>Next.js renders the interface and chess.js manages the game in the browser. Each REST request sends UCI
-            move history so Spring Boot can reconstruct the position and validate every move before invoking search.</p>
-          <div className="architecture">
-            {([
-              ["Next.js frontend", "Chessboard, local game state and history", Layers3],
-              ["Spring Boot REST API", "Validates positions and limits concurrent work", Blocks],
-              ["Java chess engine", "Replays moves and searches legal continuations", Cpu],
-              ["Trained model", "params.model · logistic regression weights", Database],
-            ] as const).map(([name, description, Icon], index) => {
-              return <div className="architecture-step" key={name}>
-                {index > 0 && <ArrowDown aria-hidden="true" size={15} className="architecture-arrow" />}
-                <div><Icon size={18} /><span><strong>{name}</strong><small>{description}</small></span></div>
-              </div>;
-            })}
-          </div>
-          <p>The API returns a legal UCI move from the deepest completed search, measured counters, and a model score
-            for the requested position. Each request owns its board and caches. The trained weights load once at startup.</p>
-        </section>
-      </div>
-    </div>
-  </main>;
-}
 
-function Pipeline({ labels }: { labels: string[] }) {
-  return <ol className="pipeline">{labels.map((label, index) =>
-    <li key={label}>{index > 0 && <ArrowRight size={15} aria-hidden="true" />}<span>{label}</span></li>)}</ol>;
+        <section id="model" className="docs-section">
+          <header className="section-head">
+            <span className="section-num">Section 02</span>
+            <h2>Machine learning model</h2>
+          </header>
+          <p className="prose">
+            The position evaluator is a compact <strong>logistic regression model</strong> with 11 learned weights and 1 bias scalar, stored in <code>params.model</code>. It computes a weighted sum (the logit <code>z</code>) and passes it through the logistic sigmoid function to map the score onto <code>(0, 1)</code>.
+          </p>
+
+          <ol className="pipeline-strip" aria-label="Evaluation pipeline">
+            <li><span>Chess position</span></li>
+            <li><span>11 features</span></li>
+            <li><span>Normalize ÷400</span></li>
+            <li><span>w·x + b</span></li>
+            <li><span>σ(z)</span></li>
+            <li className="is-output"><span>Expected score</span></li>
+          </ol>
+
+          <p className="prose">
+            During training, completed games receive outcome targets of <strong>1</strong> for a White win, <strong>0.5</strong> for a draw, and <strong>0</strong> for a Black win. Consequently, a readout like <code>65.0%</code> represents White’s <em>expected game score</em>—not a separately calibrated win probability.
+          </p>
+
+          <SigmoidLab />
+        </section>
+
+        <section id="search" className="docs-section">
+          <header className="section-head">
+            <span className="section-num">Section 03</span>
+            <h2>Adversarial search</h2>
+          </header>
+          <p className="prose">
+            A static evaluator sees only the current position. To uncover tactics, <code>ChessSearch.java</code> explores future plies with depth-limited minimax and scales leaf model scores to <code>[−99, +99]</code> so forced mates (<code>±100</code>) always dominate material heuristics.
+          </p>
+
+          <PruningDemo />
+
+          <dl className="editorial-defs">
+            {searchMethods.map((item) => (
+              <div key={item.name}>
+                <dt>{item.name}</dt>
+                <dd>{item.summary}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <section id="training" className="docs-section">
+          <header className="section-head">
+            <span className="section-num">Section 04</span>
+            <h2>Training pipeline</h2>
+          </header>
+          <p className="prose">
+            Botfish’s weights are trained offline through a parallel self-play and curriculum loop (<code>ParallelTrain.java</code> and <code>CurriculumTrainer.java</code>). During playouts, ε-greedy exploration injects random legal moves to broaden the replay buffer, decaying steadily across cycles down to a 2% floor.
+          </p>
+          <TrainingDiagram />
+        </section>
+
+        <section id="architecture" className="docs-section">
+          <header className="section-head">
+            <span className="section-num">Section 05</span>
+            <h2>System architecture</h2>
+          </header>
+          <p className="prose">
+            The browser owns live game state and renders the chessboard with <code>chess.js</code> and <code>react-chessboard</code>. Every move request sends the full UCI move history so the stateless Spring Boot API can replay, validate, and search without storing sessions or sharing mutable boards across concurrent requests.
+          </p>
+          <ArchitectureDiagram />
+        </section>
+      </HowItWorksShell>
+    </main>
+  );
 }

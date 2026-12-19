@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { previousHumanTurn, replay, result, selectMove } from "@/lib/chess";
+import { materialBalance, previousHumanTurn, replay, result, selectMove, sortCaptured } from "@/lib/chess";
+import { extractFeatures, SAMPLE_POSITIONS } from "@/lib/engine-model";
 
 describe("chess state", () => {
   it("requires a legal destination and recognizes pending promotion", () => {
@@ -34,5 +35,14 @@ describe("chess state", () => {
       .toBe("Threefold repetition");
     expect(result(replay([], "7k/5Q2/6K1/8/8/8/8/8 b - - 0 1"), false, "w")?.reason).toBe("Stalemate");
     expect(result(replay([]), true, "b")?.pgn).toBe("1-0");
+  });
+
+  it("computes material balance, sorted captures, and matches starting model score", () => {
+    expect(materialBalance(replay([]))).toBe(0);
+    expect(materialBalance(replay(["e2e4", "d7d5", "e4d5"]))).toBe(1);
+    expect(sortCaptured(["bQ", "bP", "bN", "bR"])).toEqual(["bP", "bN", "bR", "bQ"]);
+    const opening = extractFeatures(SAMPLE_POSITIONS[0].fen);
+    expect((opening.expectedScore * 100).toFixed(1)).toBe("50.6");
+    expect(opening.features[10].raw).toBe(10);
   });
 });

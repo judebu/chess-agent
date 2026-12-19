@@ -1,7 +1,23 @@
 import { difficulties, type Difficulty, type SidePreference } from "@/types/engine";
 
-export type Preferences = { side: SidePreference; difficulty: Difficulty; sound: boolean };
-export const defaults: Preferences = { side: "white", difficulty: "intermediate", sound: false };
+export type ThemePreference = "light" | "dark";
+export type Preferences = {
+  side: SidePreference;
+  difficulty: Difficulty;
+  sound: boolean;
+  theme?: ThemePreference;
+  showCoordinates?: boolean;
+  showLegalMoves?: boolean;
+};
+
+export const defaults: Preferences = {
+  side: "white",
+  difficulty: "intermediate",
+  sound: true,
+  theme: "light",
+  showCoordinates: true,
+  showLegalMoves: true,
+};
 const key = "chess-ai/preferences";
 
 export function readPreferences(): Preferences {
@@ -11,7 +27,10 @@ export function readPreferences(): Preferences {
     return {
       side: saved.side === "black" || saved.side === "random" ? saved.side : "white",
       difficulty: saved.difficulty && difficulties.includes(saved.difficulty) ? saved.difficulty : defaults.difficulty,
-      sound: saved.sound === true,
+      sound: saved.sound !== false,
+      theme: saved.theme === "dark" ? "dark" : "light",
+      showCoordinates: saved.showCoordinates !== false,
+      showLegalMoves: saved.showLegalMoves !== false,
     };
   } catch {
     return defaults;
