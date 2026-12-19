@@ -259,9 +259,7 @@ export function Play() {
               <Settings2 size={15} />
               <span className="tool-label">Settings</span>
             </button>
-          </div>
 
-          <div className="toolbar-end">
             <button
               type="button"
               className="tool-button resign-tool-button"
@@ -273,7 +271,9 @@ export function Play() {
               <Flag size={15} />
               <span className="tool-label">Resign</span>
             </button>
+          </div>
 
+          <div className="toolbar-end">
             <div className="toolbar-divider toolbar-end-divider" aria-hidden="true" />
 
             <div className="more-menu-wrap" ref={moreRef}>
