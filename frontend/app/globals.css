@@ -651,7 +651,7 @@ code { font-family: var(--mono); font-size: 0.9em; }
   border-top: 1px solid var(--border);
   display: flex;
   align-items: center;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   gap: 3px;
 }
 .toolbar-new {
@@ -693,6 +693,7 @@ code { font-family: var(--mono); font-size: 0.9em; }
     .toolbar-divider { display: none; }
     .toolbar-new { padding-inline: 8px; font-size: 11.5px; gap: 4px; }
     .tool-button { padding-inline: 4px; font-size: 11.5px; gap: 4px; }
+    .toolbar-controls .tool-button:not(.resign-tool-button) .tool-label { display: none; }
   }
 }
 
@@ -701,7 +702,7 @@ code { font-family: var(--mono); font-size: 0.9em; }
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  min-width: 0;
+  min-width: max-content;
 }
 .toolbar-end {
   display: inline-flex;
@@ -711,11 +712,13 @@ code { font-family: var(--mono); font-size: 0.9em; }
 }
 .resign-tool-button {
   margin-left: auto;
+  background: var(--accent-soft);
+  border-color: var(--accent);
   color: var(--accent);
 }
 .resign-tool-button:hover:not(:disabled) {
-  background: var(--accent-soft);
-  color: var(--accent);
+  background: var(--accent);
+  color: var(--bg);
 }
 .more-menu-wrap {
   position: relative;
